@@ -11,9 +11,10 @@ bounty on make.fun.
 ## What it does
 
 `main.ts` writes a single line to `entry.txt` in `$MAKEFUN_OUTPUT_DIR`
-(falling back to `/output`): the plant spells HELP in its own dropped
-leaves, and its owner photographs the distress signal, tags it
-"fall aesthetic," and waters the photo.
+(falling back to `/output`): the plant spells HELP in its own dying
+leaves, its owner Brenda tags the distress signal "fall aesthetic" and
+waters the photo — so the plant has moved on to the neighbour, who
+brought a can.
 
 ## Run
 
