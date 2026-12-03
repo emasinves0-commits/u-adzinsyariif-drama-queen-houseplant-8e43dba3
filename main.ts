@@ -5,7 +5,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const line =
-  'I dropped leaves to spell HELP on the parquet. You photographed it, tagged it "fall aesthetic," and watered the photo.';
+  "My dying leaves spelled HELP, Brenda. You tagged it 'fall aesthetic,' watered the photo. The neighbour waters me now. She brought a can.";
 
 function outputDir(): string {
   // The grader hands us the output directory; never write inside the repo,
