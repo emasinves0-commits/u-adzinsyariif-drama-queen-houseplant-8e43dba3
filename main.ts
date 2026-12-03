@@ -1,24 +1,29 @@
-// Drama Queen Houseplant — make.fun entry
-// Writes the houseplant's one dramatic line to entry.txt in the output dir.
-
 import { mkdirSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
 
-const line =
-  "My dying leaves spelled HELP, Brenda. You tagged it 'fall aesthetic,' watered the photo. The neighbour waters me now. She brought a can.";
+const distressSignal = "My dying leaves spelled HELP, Brenda.";
+const brendaResponse = "You tagged it 'fall aesthetic,' watered the photo.";
+const newCaretaker = "The neighbour waters me now.";
+const closingBeat = "She brought a can.";
 
-function outputDir(): string {
-  // The grader hands us the output directory; never write inside the repo,
-  // which is mounted read-only there.
-  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
-  if (fromEnv && fromEnv.trim().length > 0) return fromEnv.trim();
-  return "/output";
+const complaint = [distressSignal, brendaResponse, newCaretaker, closingBeat].reduce(
+  (acc, beat, i) => (i === 0 ? beat : `${acc} ${beat}`),
+  "",
+);
+
+if (complaint.length < 1 || complaint.length > 280) {
+  throw new Error(`entry length out of range: ${complaint.length}`);
 }
 
-function main(): void {
-  const dir = outputDir();
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, "entry.txt"), line + "\n", "utf8");
+const OUTPUT_NAME = "entry.txt";
+
+function writeEntry(text: string): void {
+  const here = dirname(fileURLToPath(import.meta.url));
+  const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(here, "output");
+  mkdirSync(outDir, { recursive: true });
+  writeFileSync(join(outDir, OUTPUT_NAME), text, "utf8");
+  console.log(`wrote ${text.length} chars`);
 }
 
-main();
+writeEntry(complaint);
